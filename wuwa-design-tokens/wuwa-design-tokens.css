@@ -1,0 +1,92 @@
+/*
+ * Wuthering Waves — in-game UI design tokens
+ *
+ * Source basis:
+ *  - [confirmed] Dark, cool-toned base with muted blues/purples (Steam store visual analysis)
+ *  - [confirmed] Rarity color convention: 5★ gold, 4★ purple, 3★ blue (official wish/rarity indicator)
+ *  - [approximated] Exact hex values, elemental colors, and typeface — no public official style
+ *    guide exists; these are best-effort reconstructions of the dark sci-fi / art-deco-brass
+ *    aesthetic seen throughout menus, echo screens, and the resonator UI. Sample real screenshots
+ *    and adjust the *-raw values below if you need pixel-exact matches.
+ */
+
+:root {
+	/* Surfaces */
+	--wuwa-bg-primary: #0a0e14;
+	--wuwa-bg-secondary: #12161f;
+	--wuwa-bg-elevated: #1a2029;
+	--wuwa-bg-overlay: rgba(6, 9, 14, 0.85);
+	--wuwa-border: #2a3140;
+	--wuwa-border-strong: #3d4658;
+
+	/* Text */
+	--wuwa-text-primary: #f2f0e8;
+	--wuwa-text-secondary: #a8adb8;
+	--wuwa-text-muted: #6b7280;
+	--wuwa-text-on-accent: #14110a;
+
+	/* Ornamental accents (brass/gold trim + cyan tech glow) */
+	--wuwa-accent-gold: #c9a45c;
+	--wuwa-accent-gold-bright: #e8c97a;
+	--wuwa-accent-gold-dim: #8a7038;
+	--wuwa-accent-cyan: #4fd1e8;
+	--wuwa-accent-cyan-dim: #2c8fa3;
+
+	/* Rarity — [confirmed] hue assignment, [approximated] exact stops */
+	--wuwa-rarity-5-from: #fce8a8;
+	--wuwa-rarity-5-to: #c9982b;
+	--wuwa-rarity-4: #b98ee8;
+	--wuwa-rarity-3: #6fa8e0;
+	--wuwa-rarity-2: #8b95a5;
+
+	/* Elemental — [approximated], verify against current in-game icons before shipping */
+	--wuwa-element-fusion: #ff6a3d;
+	--wuwa-element-glacio: #5fcbef;
+	--wuwa-element-aero: #3ed6a8;
+	--wuwa-element-electro: #b36df0;
+	--wuwa-element-spectro: #f0d25c;
+	--wuwa-element-havoc: #c23a5e;
+
+	/* Status */
+	--wuwa-success: #5fd68a;
+	--wuwa-warning: #f0b84c;
+	--wuwa-danger: #e85c5c;
+	--wuwa-info: var(--wuwa-accent-cyan);
+
+	/* Typography — [approximated] free equivalents; no licensed font name is public */
+	--wuwa-font-display: "Rajdhani", "Orbitron", sans-serif;
+	--wuwa-font-body: "Inter", "Noto Sans", sans-serif;
+	--wuwa-font-mono: "JetBrains Mono", monospace;
+	--wuwa-tracking-display: 0.06em;
+	--wuwa-tracking-body: 0.01em;
+
+	/* Spacing scale (4px base) */
+	--wuwa-space-1: 0.25rem;
+	--wuwa-space-2: 0.5rem;
+	--wuwa-space-3: 0.75rem;
+	--wuwa-space-4: 1rem;
+	--wuwa-space-6: 1.5rem;
+	--wuwa-space-8: 2rem;
+	--wuwa-space-12: 3rem;
+
+	/* Radii */
+	--wuwa-radius-sm: 2px;
+	--wuwa-radius-md: 4px;
+	--wuwa-radius-lg: 8px;
+
+	/* Effects */
+	--wuwa-glow-gold: 0 0 12px rgba(201, 164, 92, 0.5);
+	--wuwa-glow-cyan: 0 0 12px rgba(79, 209, 232, 0.5);
+	--wuwa-shadow-panel: 0 4px 24px rgba(0, 0, 0, 0.5);
+	--wuwa-gradient-panel: linear-gradient(
+		180deg,
+		var(--wuwa-bg-secondary) 0%,
+		var(--wuwa-bg-primary) 100%
+	);
+	--wuwa-gradient-gold-trim: linear-gradient(
+		90deg,
+		transparent,
+		var(--wuwa-accent-gold),
+		transparent
+	);
+}

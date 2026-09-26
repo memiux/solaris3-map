@@ -1,0 +1,6 @@
+/#docs/
+node_modules/
+playwright-report/
+test-results/
+.DS_Store
+*handoff.md

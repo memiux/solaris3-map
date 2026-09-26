@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0a0e14" />
+		<meta
+			name="description"
+			content="A spoiler-conscious schematic geography atlas for Wuthering Waves, showing Solaris-3 locations, connections, and exploration context."
+		/>
+		<title>Solaris-3 Field Atlas — Wuthering Waves</title>
+		<link rel="canonical" href="https://memiux.github.io/solaris3-map/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://memiux.github.io/solaris3-map/" />
+		<meta property="og:title" content="Solaris-3 Field Atlas — Wuthering Waves" />
+		<meta property="og:description" content="Explore the regions and connections of Solaris-3." />
+		<meta property="og:image" content="https://memiux.github.io/solaris3-map/og.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" href="favicon.ico" sizes="any" />
+		<link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16" />
+		<link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32" />
+		<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
+		<link rel="manifest" href="site.webmanifest" />
+		<!-- Webfonts named by the design tokens; local fallbacks in styles.css cover offline use. -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@500;600;700&display=swap"
+		/>
+		<!-- Design tokens first: styles.css consumes the --wuwa-* custom properties. -->
+		<link rel="stylesheet" href="wuwa-design-tokens/wuwa-design-tokens.css" />
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<a class="skip-link" href="#atlasMap">Skip to atlas</a>
+		<div class="app">
+			<header class="topbar">
+				<div class="brand">
+					<div class="brand-mark" aria-hidden="true"></div>
+					<div class="brand-copy">
+						<div class="brand-kicker">Field Reference Terminal</div>
+						<h1>Solaris-3 Atlas</h1>
+					</div>
+				</div>
+				<div class="scope-pill">GEO_SNAPSHOT · V3.6</div>
+				<div class="top-actions">
+					<button
+						class="top-button"
+						id="guideButton"
+						type="button"
+						aria-label="How to read this atlas"
+					>
+						<span>How to read</span><span aria-hidden="true">?</span>
+					</button>
+					<button
+						class="top-button"
+						id="sourcesButton"
+						type="button"
+						aria-label="Open research sources"
+					>
+						<span>Sources</span><span aria-hidden="true">↗</span>
+					</button>
+				</div>
+			</header>
+
+			<aside class="control-rail" aria-label="Atlas controls">
+				<section class="control-section">
+					<div class="section-label">Find a place</div>
+					<div class="search-wrap">
+						<div class="search-box">
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<path
+									d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+								/>
+							</svg>
+							<input
+								id="searchInput"
+								type="search"
+								autocomplete="off"
+								placeholder="Search names, characters…"
+								aria-label="Search atlas"
+							/>
+							<button class="search-clear" id="searchClear" type="button" aria-label="Clear search">
+								×
+							</button>
+						</div>
+						<div
+							class="search-results"
+							id="searchResults"
+							role="listbox"
+							aria-label="Location matches"
+						></div>
+					</div>
+				</section>
+
+				<section class="control-section">
+					<div class="section-label">Map detail</div>
+					<div class="segmented" aria-label="Map detail level">
+						<button class="segment" type="button" data-view="core" aria-pressed="false">
+							Core map
+						</button>
+						<button class="segment" type="button" data-view="explorer" aria-pressed="true">
+							Explorer
+						</button>
+					</div>
+					<p class="control-hint">
+						Core shows the named map regions. Explorer adds selected settlements, landmarks, and
+						nested areas.
+					</p>
+				</section>
+
+				<section class="control-section">
+					<div class="section-label">Territory</div>
+					<div class="territory-list" id="territoryFilters">
+						<button class="territory-chip" type="button" data-territory="all" aria-pressed="true">
+							All
+						</button>
+						<button
+							class="territory-chip"
+							type="button"
+							data-territory="huanglong"
+							data-territory-key="huanglong"
+							aria-pressed="false"
+						>
+							Huanglong
+						</button>
+						<button
+							class="territory-chip"
+							type="button"
+							data-territory="black-shores"
+							data-territory-key="black-shores"
+							aria-pressed="false"
+						>
+							Black Shores
+						</button>
+						<button
+							class="territory-chip"
+							type="button"
+							data-territory="rinascita"
+							data-territory-key="rinascita"
+							aria-pressed="false"
+						>
+							Rinascita
+						</button>
+						<button
+							class="territory-chip"
+							type="button"
+							data-territory="roya"
+							data-territory-key="roya"
+							aria-pressed="false"
+						>
+							Roya Frostlands
+						</button>
+						<button
+							class="territory-chip"
+							type="button"
+							data-territory="somnoire"
+							data-territory-key="somnoire"
+							aria-pressed="false"
+						>
+							Somnoire
+						</button>
+					</div>
+				</section>
+
+				<section class="control-section">
+					<div class="section-label">Place type</div>
+					<div class="filter-grid" id="typeFilters">
+						<button class="filter-chip" type="button" data-type="region" aria-pressed="true">
+							Map regions
+						</button>
+						<button class="filter-chip" type="button" data-type="settlement" aria-pressed="true">
+							Cities & towns
+						</button>
+						<button class="filter-chip" type="button" data-type="area" aria-pressed="true">
+							Areas & landmarks
+						</button>
+						<button class="filter-chip" type="button" data-type="special" aria-pressed="true">
+							Special spaces
+						</button>
+					</div>
+				</section>
+
+				<section class="control-section">
+					<div class="section-label">Map release</div>
+					<div class="era-grid" id="eraFilters">
+						<button
+							class="era-chip"
+							type="button"
+							data-era="legacy"
+							aria-pressed="true"
+							title="Huanglong's launch regions and the Black Shores"
+						>
+							1.x Huanglong
+						</button>
+						<button
+							class="era-chip"
+							type="button"
+							data-era="2x"
+							aria-pressed="true"
+							title="Rinascita, plus the Black Shores' Chronorift Metropolis"
+						>
+							2.x Rinascita
+						</button>
+						<button
+							class="era-chip"
+							type="button"
+							data-era="3x"
+							aria-pressed="true"
+							title="Roya Frostlands and Lahai-Roi, Mengzhou Province, and new Somnoire spaces"
+						>
+							3.x Roya
+						</button>
+					</div>
+				</section>
+
+				<section class="control-section">
+					<div class="section-label">Story context</div>
+					<button class="story-control" id="storyControl" type="button" aria-pressed="false">
+						<span>Optional story layer</span>
+						<em id="storyState">Safe</em>
+					</button>
+					<p class="control-hint">
+						Geography and non-spoiler context stay visible. Higher-detail story notes require
+						confirmation.
+					</p>
+				</section>
+
+				<section class="control-section">
+					<div class="section-label">Exploration log</div>
+					<div class="progress-card">
+						<div class="progress-top">
+							<strong id="progressCount">0 / 0</strong>
+							<span>visited</span>
+						</div>
+						<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+						<div class="progress-meta">
+							<span><b id="wishlistCount">0</b> want to explore</span
+							><span id="saveStatus">saved locally</span>
+						</div>
+					</div>
+				</section>
+			</aside>
+
+			<main class="map-stage" id="mapStage">
+				<svg
+					id="atlasMap"
+					tabindex="0"
+					role="region"
+					aria-label="Interactive schematic map of Solaris-3. Drag to pan, use the mouse wheel to zoom, and select locations for details."
+				>
+					<defs>
+						<pattern id="microGrid" width="26" height="26" patternUnits="userSpaceOnUse">
+							<path
+								d="M 26 0 L 0 0 0 26"
+								fill="none"
+								stroke="#2a3140"
+								stroke-opacity="0.55"
+								stroke-width="0.6"
+							/>
+						</pattern>
+						<pattern id="macroGrid" width="130" height="130" patternUnits="userSpaceOnUse">
+							<path
+								d="M 130 0 L 0 0 0 130"
+								fill="none"
+								stroke="#3d4658"
+								stroke-opacity="0.42"
+								stroke-width="0.8"
+							/>
+						</pattern>
+						<filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+							<feGaussianBlur stdDeviation="6" />
+						</filter>
+					</defs>
+					<g id="viewport">
+						<rect x="18" y="18" width="1664" height="1064" fill="url(#microGrid)"></rect>
+						<rect x="18" y="18" width="1664" height="1064" fill="url(#macroGrid)"></rect>
+						<rect class="world-frame" x="18" y="18" width="1664" height="1064"></rect>
+						<g id="clusterLayer"></g>
+						<g id="routeLayer"></g>
+						<g id="nodeLayer"></g>
+					</g>
+				</svg>
+
+				<div class="stage-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+				<div class="map-tools" aria-label="Map navigation">
+					<button class="icon-button" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+					<button class="icon-button" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+					<button class="icon-button" id="resetView" type="button" aria-label="Reset map view">
+						⌂
+					</button>
+				</div>
+
+				<div class="map-note">
+					<span>Not to scale. Positions are schematic. Only sourced connections are drawn.</span>
+				</div>
+				<div class="map-tooltip" id="mapTooltip" role="tooltip"></div>
+			</main>
+
+			<aside
+				class="detail-panel"
+				id="detailPanel"
+				aria-live="polite"
+				aria-label="Selected location details"
+			>
+				<button
+					class="icon-button mobile-detail-close"
+					id="closeDetails"
+					type="button"
+					aria-label="Close details"
+				>
+					×
+				</button>
+				<div id="detailContent"></div>
+			</aside>
+		</div>
+
+		<dialog id="guideDialog" aria-labelledby="guideDialogTitle">
+			<div class="dialog-head">
+				<h2 id="guideDialogTitle">How to read this atlas</h2>
+				<button
+					class="icon-button"
+					type="button"
+					data-close-dialog="guideDialog"
+					aria-label="Close"
+				>
+					×
+				</button>
+			</div>
+			<div class="dialog-body">
+				<p>
+					This is a mental map, not a traced game map. The large frames are broad territories; the
+					nodes inside them use the game’s own map labels wherever possible.
+				</p>
+				<h3>Hierarchy and routes are different</h3>
+				<p>
+					A breadcrumb answers “what contains this place?” Route lines show sourced access or
+					geographic relationships. The layout does not indicate compass bearings. A missing line
+					means no connection is documented here, not that travel is impossible. Special maps can be
+					grouped with an expansion without asserting exact physical containment.
+				</p>
+				<h3>Not every place is physical ground</h3>
+				<p>
+					The Somnoire frame stands apart from the four territories on purpose: it is a dream realm
+					entered through doors, not a part of Solaris-3 you can walk to. Data spaces such as the
+					Xuanyuan Domain stay with the place whose systems hold them.
+				</p>
+				<div class="legend">
+					<div class="legend-item"><span class="legend-symbol"></span>Land / direct continuity</div>
+					<div class="legend-item">
+						<span class="legend-symbol sea"></span>Sea or long-range route
+					</div>
+					<div class="legend-item"><span class="legend-symbol vertical"></span>Vertical layer</div>
+					<div class="legend-item"><span class="legend-symbol air"></span>Air crossing</div>
+					<div class="legend-item">
+						<span class="legend-symbol special"></span>Special / Sonoro access
+					</div>
+				</div>
+				<h3>Controls</h3>
+				<ul>
+					<li>
+						Click a location for its complete breadcrumb, type, nearby connections, and release
+						version.
+					</li>
+					<li>Drag the map to pan; use the wheel or +/− buttons to zoom.</li>
+					<li>Search also recognizes aliases and the selected character associations.</li>
+					<li>
+						Map release chips combine: all three start on, so switch off “1.x Huanglong” to isolate
+						everything added from Version 2.0 onward.
+					</li>
+					<li>Visited and want-to-explore marks stay in this browser only.</li>
+				</ul>
+			</div>
+		</dialog>
+
+		<dialog id="sourcesDialog" aria-labelledby="sourcesDialogTitle">
+			<div class="dialog-head">
+				<h2 id="sourcesDialogTitle">Research register</h2>
+				<button
+					class="icon-button"
+					type="button"
+					data-close-dialog="sourcesDialog"
+					aria-label="Close"
+				>
+					×
+				</button>
+			</div>
+			<div class="dialog-body">
+				<p>
+					Checked against official releases and community geography. Release notices establish names
+					and versions; community sources supply hierarchy and selected access relationships. Each
+					drawn connection has a source. This is a curated atlas, not an exhaustive index: temporary
+					event maps, most instances, and unverified travel links are omitted. Sources may contain
+					spoilers.
+				</p>
+				<div class="source-register" id="sourceRegister"></div>
+			</div>
+		</dialog>
+
+		<dialog id="storyDialog" aria-labelledby="storyDialogTitle">
+			<div class="dialog-head">
+				<h2 id="storyDialogTitle">Reveal story context?</h2>
+				<button
+					class="icon-button"
+					type="button"
+					data-close-dialog="storyDialog"
+					aria-label="Close"
+				>
+					×
+				</button>
+			</div>
+			<div class="dialog-body">
+				<p>
+					The atlas is geography-first by default. Turning this layer on reveals mild-to-significant
+					context about why some locations matter, including premises advertised in official update
+					material.
+				</p>
+				<p>
+					It does not turn the atlas into a full plot recap, but it may clarify developments you
+					skipped.
+				</p>
+			</div>
+			<div class="dialog-actions">
+				<button class="dialog-button" type="button" data-close-dialog="storyDialog">
+					Keep it safe
+				</button>
+				<button class="dialog-button primary" id="confirmStory" type="button">
+					Reveal context
+				</button>
+			</div>
+		</dialog>
+
+		<script src="atlas-data.js"></script>
+		<script src="app.js"></script>
+	</body>
+</html>

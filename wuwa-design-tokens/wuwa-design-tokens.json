@@ -1,0 +1,77 @@
+{
+	"$description": "Wuthering Waves in-game UI design tokens. Confidence is marked per group: 'confirmed' groups are backed by verifiable sources (Steam visual analysis, official rarity/wish color convention). 'approximated' groups have no public official spec and are best-effort reconstructions of the dark sci-fi / brass art-deco aesthetic — sample real screenshots to refine if pixel accuracy matters.",
+	"surfaces": {
+		"$confidence": "approximated",
+		"bgPrimary": "#0a0e14",
+		"bgSecondary": "#12161f",
+		"bgElevated": "#1a2029",
+		"bgOverlay": "rgba(6, 9, 14, 0.85)",
+		"border": "#2a3140",
+		"borderStrong": "#3d4658"
+	},
+	"text": {
+		"$confidence": "approximated",
+		"primary": "#f2f0e8",
+		"secondary": "#a8adb8",
+		"muted": "#6b7280",
+		"onAccent": "#14110a"
+	},
+	"accents": {
+		"$confidence": "approximated",
+		"gold": "#c9a45c",
+		"goldBright": "#e8c97a",
+		"goldDim": "#8a7038",
+		"cyan": "#4fd1e8",
+		"cyanDim": "#2c8fa3"
+	},
+	"rarity": {
+		"$confidence": "hue confirmed via official wish/rarity indicator; exact stops approximated",
+		"five": { "from": "#fce8a8", "to": "#c9982b" },
+		"four": "#b98ee8",
+		"three": "#6fa8e0",
+		"two": "#8b95a5"
+	},
+	"elements": {
+		"$confidence": "approximated — verify against current in-game icons",
+		"fusion": "#ff6a3d",
+		"glacio": "#5fcbef",
+		"aero": "#3ed6a8",
+		"electro": "#b36df0",
+		"spectro": "#f0d25c",
+		"havoc": "#c23a5e"
+	},
+	"status": {
+		"$confidence": "approximated",
+		"success": "#5fd68a",
+		"warning": "#f0b84c",
+		"danger": "#e85c5c",
+		"info": "#4fd1e8"
+	},
+	"typography": {
+		"$confidence": "approximated — no licensed in-game font name is public; these are free lookalikes",
+		"fontDisplay": ["Rajdhani", "Orbitron", "sans-serif"],
+		"fontBody": ["Inter", "Noto Sans", "sans-serif"],
+		"fontMono": ["JetBrains Mono", "monospace"],
+		"trackingDisplay": "0.06em",
+		"trackingBody": "0.01em"
+	},
+	"spacing": {
+		"1": "0.25rem",
+		"2": "0.5rem",
+		"3": "0.75rem",
+		"4": "1rem",
+		"6": "1.5rem",
+		"8": "2rem",
+		"12": "3rem"
+	},
+	"radii": {
+		"sm": "2px",
+		"md": "4px",
+		"lg": "8px"
+	},
+	"effects": {
+		"glowGold": "0 0 12px rgba(201, 164, 92, 0.5)",
+		"glowCyan": "0 0 12px rgba(79, 209, 232, 0.5)",
+		"shadowPanel": "0 4px 24px rgba(0, 0, 0, 0.5)"
+	}
+}

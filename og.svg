@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">Solaris-3 Field Atlas — Wuthering Waves geography</title>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#2a3140" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1a2029"/>
+      <stop offset="1" stop-color="#0a0e14"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#fade)"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+  <path d="M0 0h1200v6H0z" fill="#c9a45c"/>
+  <path d="M44 44h1112v542H44z" fill="none" stroke="#3d4658" stroke-width="2"/>
+  <path d="M44 44h60M44 44v60M1156 586h-60M1156 586v-60" fill="none" stroke="#c9a45c" stroke-width="5"/>
+  <text x="86" y="105" fill="#c9a45c" font-family="Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="4">FIELD REFERENCE TERMINAL</text>
+  <text x="80" y="235" fill="#f2f0e8" font-family="Arial, sans-serif" font-size="83" font-weight="700" letter-spacing="2">SOLARIS-3</text>
+  <text x="85" y="309" fill="#f2f0e8" font-family="Arial, sans-serif" font-size="55" font-weight="700" letter-spacing="5">FIELD ATLAS</text>
+  <text x="86" y="370" fill="#a8adb8" font-family="Arial, sans-serif" font-size="24">A schematic Wuthering Waves geography reference</text>
+  <text x="86" y="405" fill="#a8adb8" font-family="Arial, sans-serif" font-size="24">Regions · connections · exploration context</text>
+  <image href="solaris3-map-icon-rounded.png" x="752" y="145" width="320" height="320"/>
+  <text x="88" y="510" fill="#a8adb8" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">ATLAS COVERAGE</text>
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="700">
+    <rect x="85" y="530" width="150" height="40" rx="4" fill="#12281f" stroke="#3ed6a8"/>
+    <text x="102" y="556" fill="#f2f0e8">Huanglong</text>
+    <rect x="247" y="530" width="157" height="40" rx="4" fill="#241b31" stroke="#b36df0"/>
+    <text x="263" y="556" fill="#f2f0e8">Black Shores</text>
+    <rect x="416" y="530" width="131" height="40" rx="4" fill="#312019" stroke="#ff6a3d"/>
+    <text x="433" y="556" fill="#f2f0e8">Rinascita</text>
+    <rect x="559" y="530" width="173" height="40" rx="4" fill="#1b2938" stroke="#6fa8e0"/>
+    <text x="576" y="556" fill="#f2f0e8">Roya Frostlands</text>
+    <rect x="744" y="530" width="132" height="40" rx="4" fill="#2e1820" stroke="#c23a5e"/>
+    <text x="761" y="556" fill="#f2f0e8">Somnoire</text>
+  </g>
+</svg>

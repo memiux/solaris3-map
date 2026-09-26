@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0a0e14" />
+		<meta name="robots" content="noindex" />
+		<title>Location not found — Solaris-3 Field Atlas</title>
+		<link rel="icon" id="iconLink" href="favicon.ico" sizes="any" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@500;600;700&display=swap"
+		/>
+		<style>
+			:root {
+				color-scheme: dark;
+				font-family: "Inter", "Noto Sans", system-ui, sans-serif;
+				background: #0a0e14;
+				color: #f2f0e8;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				min-height: 100vh;
+				margin: 0;
+				display: flex;
+				flex-direction: column;
+				background:
+					linear-gradient(rgba(42, 49, 64, 0.25) 1px, transparent 1px),
+					linear-gradient(90deg, rgba(42, 49, 64, 0.25) 1px, transparent 1px), #0a0e14;
+				background-size: 28px 28px;
+			}
+			header,
+			footer {
+				padding: 20px clamp(20px, 5vw, 64px);
+				background: #12161f;
+			}
+			header {
+				border-bottom: 1px solid #3d4658;
+			}
+			footer {
+				border-top: 1px solid #3d4658;
+				color: #a8adb8;
+				font-size: 12px;
+			}
+			.kicker,
+			.code {
+				font-family: "JetBrains Mono", ui-monospace, monospace;
+				text-transform: uppercase;
+				letter-spacing: 0.12em;
+			}
+			.kicker {
+				color: #c9a45c;
+				font-size: 11px;
+			}
+			.brand {
+				margin: 2px 0 0;
+				font:
+					700 clamp(24px, 4vw, 34px)/1 "Rajdhani",
+					sans-serif;
+				letter-spacing: 0.06em;
+			}
+			main {
+				flex: 1;
+				display: grid;
+				place-items: center;
+				padding: 40px 20px;
+			}
+			.panel {
+				width: min(100%, 620px);
+				padding: clamp(28px, 5vw, 56px);
+				border: 1px solid #3d4658;
+				background: #12161f;
+				box-shadow: 0 20px 80px rgba(0, 0, 0, 0.25);
+				clip-path: polygon(
+					0 0,
+					calc(100% - 16px) 0,
+					100% 16px,
+					100% 100%,
+					16px 100%,
+					0 calc(100% - 16px)
+				);
+			}
+			.code {
+				color: #4fd1e8;
+				font-size: 12px;
+			}
+			h2 {
+				margin: 14px 0 8px;
+				font:
+					700 clamp(32px, 6vw, 48px)/1.05 "Rajdhani",
+					sans-serif;
+				letter-spacing: 0.02em;
+			}
+			p {
+				color: #a8adb8;
+				line-height: 1.6;
+			}
+			.home {
+				display: inline-block;
+				margin-top: 22px;
+				padding: 12px 18px;
+				border: 1px solid #c9a45c;
+				color: #14110a;
+				background: #c9a45c;
+				font-weight: 600;
+				text-decoration: none;
+			}
+			.home:hover {
+				background: #e8c97a;
+				border-color: #e8c97a;
+			}
+			.home:focus-visible {
+				outline: 2px solid #4fd1e8;
+				outline-offset: 3px;
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<div class="kicker">Field Reference Terminal</div>
+			<h1 class="brand">Solaris-3 Atlas</h1>
+		</header>
+		<main>
+			<section class="panel" aria-labelledby="notFoundTitle">
+				<div class="code">404 · Uncharted address</div>
+				<h2 id="notFoundTitle">Location not found</h2>
+				<p>There is no atlas page at this address. Return to the map to browse Solaris-3.</p>
+				<a class="home" id="homeLink" href="index.html">Return to atlas</a>
+			</section>
+		</main>
+		<footer>A schematic Wuthering Waves geography reference.</footer>
+		<script>
+			const homeLink = document.getElementById("homeLink");
+			if (location.protocol !== "file:") {
+				const projectPath = "/solaris3-map/";
+				const projectStart = location.pathname.indexOf(projectPath);
+				homeLink.href =
+					projectStart < 0 ? "/" : location.pathname.slice(0, projectStart + projectPath.length);
+			}
+			document.getElementById("iconLink").href = new URL("favicon.ico", homeLink.href).href;
+		</script>
+	</body>
+</html>
