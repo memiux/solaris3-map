@@ -6,7 +6,7 @@ Build a small local, semi-interactive schematic geography atlas for **Wuthering 
 
 ## Current repository state
 
-- The atlas is implemented and working: `index.html`, `styles.css`, `app.js` (rendering and interaction), `atlas-data.js` (geographic records), and a Chromium Playwright suite in `tests/atlas.spec.js`. `README.md` describes the app, `VALIDATION.md` records findings, corrections, and factual limits.
+- The atlas is implemented and working: `index.html`, `styles.css`, `app.js` (rendering and interaction), `atlas-data.js` (geographic records), and a Chromium Playwright suite in `tests/atlas.spec.js`. `README.md` describes the app, geographic sources, and factual limits.
 - The theme is driven by `wuwa-design-tokens/`, linked before `styles.css`; keep presentation values out of `atlas-data.js`.
 - Preserve unrelated uncommitted user files and changes.
 - Stay with HTML, CSS, vanilla JavaScript, and SVG, loaded straight from disk with no build step. Do not introduce a framework without a compelling, stated reason.

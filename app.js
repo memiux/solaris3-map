@@ -5,7 +5,7 @@
    ================================================================ */
 
 const STORAGE_KEY = "solaris3-atlas-state-v1";
-const ERA_KEYS = ["legacy", "2x", "3x"];
+const ERA_KEYS = ["legacy", "2x", "3x", "4x"];
 // View limits follow the world box in atlas-data.js, so the layout can grow
 // there without re-tuning the renderer.
 const HOME_VIEW = { x: 0, y: 0, w: WORLD.w, h: WORLD.h };
@@ -17,6 +17,10 @@ const VIEW_MIN_W = 260;
 const CLICK_TOLERANCE = 5;
 const svg = document.getElementById("atlasMap");
 svg.setAttribute("viewBox", [HOME_VIEW.x, HOME_VIEW.y, HOME_VIEW.w, HOME_VIEW.h].join(" "));
+svg.querySelectorAll("#viewport > rect").forEach(function (frame) {
+	frame.setAttribute("width", WORLD.w - 2 * frame.x.baseVal.value);
+	frame.setAttribute("height", WORLD.h - 2 * frame.y.baseVal.value);
+});
 const stage = document.getElementById("mapStage");
 const clusterLayer = document.getElementById("clusterLayer");
 const routeLayer = document.getElementById("routeLayer");
@@ -208,6 +212,7 @@ function eraOf(version) {
 	if (major === 1) return "legacy";
 	if (major === 2) return "2x";
 	if (major === 3) return "3x";
+	if (major === 4) return "4x";
 	return null;
 }
 
@@ -1148,7 +1153,22 @@ function positionSearchResults() {
 }
 
 window.addEventListener("resize", positionSearchResults);
-document.querySelector(".control-rail").addEventListener("scroll", closeSearch);
+document.querySelector(".control-rail").addEventListener("scroll", function () {
+	// Focusing search can scroll it back into view after a mobile filter change.
+	// That scroll event can arrive after the first results have opened.
+	if (!searchResults.classList.contains("open")) return;
+	const bounds = searchInput.getBoundingClientRect();
+	if (
+		window.innerWidth <= 680 &&
+		document.activeElement === searchInput &&
+		bounds.right > 0 &&
+		bounds.left < window.innerWidth
+	) {
+		positionSearchResults();
+	} else {
+		closeSearch();
+	}
+});
 
 function setViewBox(next) {
 	const ratio = next.w / next.h;

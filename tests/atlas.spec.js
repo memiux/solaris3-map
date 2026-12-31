@@ -13,6 +13,8 @@ test.beforeEach(async ({ page }) => {
 
 test("loads the atlas and exposes the core geography", async ({ page }) => {
 	await expect(page).toHaveTitle(/Solaris-3 Field Atlas/);
+	await expect(page.locator(".scope-pill")).toContainText("V4.0");
+	await expect(page.locator("#progressCount")).toHaveText("0 / 96");
 	await expect(page.getByRole("heading", { name: "Solaris-3", exact: true })).toBeVisible();
 	await expect(page.locator(".map-node[data-id='jinzhou']")).toBeVisible();
 	await expect(page.locator(".map-node[data-id='ragunna-city']")).toBeVisible();
@@ -219,7 +221,147 @@ test("the Xuanyuan Domain resolves to the hold whose mainframe holds it", async 
 	await expect(page.locator("#detailContent")).toContainText("control mainframe");
 });
 
+test("the Nexus sits under the Hold and leads to Mengxuan Vale via its hierarchy", async ({
+	page,
+}) => {
+	await page.locator("[data-id='simulacrum-nexus']").click();
+	await expect(page.locator(".readout")).toContainText("V3.7");
+	await expect(page.locator("[data-connect='xuanfang-hold']")).toContainText("Manifold Sanctum");
+	await expect(page.locator("[data-id='xuanfang-hold']")).toHaveClass(/is-connected/);
+	await expect(page.locator(".map-route.kind-special.is-active")).toHaveAttribute(
+		"data-to",
+		"simulacrum-nexus"
+	);
+	await expect(page.locator(".connection-list").first().locator("button")).toHaveCount(7);
+	await page.locator("[data-connect='heart-of-stillness']").click();
+	await page.locator("[data-connect='mengxuan-vale']").click();
+	await expect(page.locator(".breadcrumb button")).toHaveText([
+		"Solaris-3",
+		"Huanglong",
+		"Mengzhou Province",
+		"Land of Xuanfang",
+		"Xuanfang Hold",
+		"Simulacrum Nexus of Mengzhou",
+		"Heart of Stillness",
+		"Mengxuan Vale",
+	]);
+});
+
+test("Train of Souls interiors stay separate from the Night City door", async ({ page }) => {
+	await page.locator("[data-territory='somnoire']").click();
+	await page.locator("[data-id='train-of-souls']").click();
+	await expect(page.locator(".readout")).toContainText("V3.8");
+	await expect(page.locator(".connection-chip")).toHaveText([
+		"Conservatory",
+		"Lounge",
+		"Private Compartments",
+		"Meta's Quarters",
+	]);
+	await expect(page.locator("[data-connect='startorch-academy']")).toHaveCount(0);
+	await page.locator("[data-connect='train-lounge']").click();
+	await expect(page.locator(".breadcrumb button")).toHaveText([
+		"Solaris-3",
+		"The Somnoire",
+		"Train of Souls",
+		"Lounge",
+	]);
+	await page.getByRole("button", { name: "Core map" }).click();
+	await expect(page.locator(".map-node")).toHaveCount(2);
+	await expect(page.locator("[data-id='train-of-souls']")).toBeVisible();
+});
+
+test("4.x alone shows Sierra Buffalo and its underwater route", async ({ page }) => {
+	await expect(page.locator("[data-era][aria-pressed='true']")).toHaveCount(4);
+	for (const era of ["legacy", "2x", "3x"]) await page.locator(`[data-era='${era}']`).click();
+	await expect(page.locator(".map-node")).toHaveCount(14);
+	await expect(page.locator(".map-node[data-territory-key='new-federation']")).toHaveCount(14);
+	await page.locator("[data-id='old-eden']").click();
+	await expect(page.locator(".breadcrumb button")).toHaveText([
+		"Solaris-3",
+		"New Federation",
+		"Sierra Buffalo",
+		"Sunken Deep",
+		"Old Eden",
+	]);
+	await expect(page.locator(".readout")).toContainText("V4.0");
+	await expect(page.locator("[data-connect='archspring-waterpath']")).toContainText(
+		"underwater passage"
+	);
+	await expect(page.locator("[data-id='archspring-waterpath']")).toHaveClass(/is-connected/);
+	await expect(page.locator(".map-route.kind-sea.is-active")).toHaveAttribute(
+		"data-to",
+		"old-eden"
+	);
+	await page.getByRole("button", { name: "Core map" }).click();
+	await expect(page.locator(".map-node")).toHaveCount(7);
+	await expect(page.locator(".map-route")).toHaveCount(0);
+	await page.locator("[data-id='lawless-zone']").click();
+	await expect(page.locator(".readout")).toContainText("City + in-game region");
+});
+
+test("New Federation filtering and landmark search restore hidden 4.x results", async ({
+	page,
+}) => {
+	await page.locator("[data-territory='new-federation']").click();
+	await expect(page.locator(".map-node")).toHaveCount(14);
+	await expect(page.locator("[data-id='buffalo-rock']")).toBeVisible();
+	await page.locator("[data-territory='huanglong']").click();
+	await page.locator("[data-era='4x']").click();
+	await page.locator("[data-type='area']").click();
+	await page.getByRole("button", { name: "Core map" }).click();
+	await page.getByRole("searchbox").fill("Mt. Archspring");
+	await page.locator(".search-result").first().click();
+	await expect(page.locator(".breadcrumb button")).toHaveText([
+		"Solaris-3",
+		"New Federation",
+		"Sierra Buffalo",
+		"South Sierra Buffalo",
+		"Mount Archspring",
+	]);
+	await expect(page.locator("[data-id='mount-archspring']")).toHaveAttribute(
+		"aria-pressed",
+		"true"
+	);
+	for (const selector of [
+		"[data-era='4x']",
+		"[data-type='area']",
+		"[data-territory='all']",
+		"[data-view='explorer']",
+	]) {
+		await expect(page.locator(selector)).toHaveAttribute("aria-pressed", "true");
+	}
+});
+
+test("mobile search saves a new settlement alongside pre-4.0 marks", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.evaluate(() =>
+		localStorage.setItem(
+			"solaris3-atlas-state-v1",
+			JSON.stringify({
+				visited: ["xuanyuan-domain"],
+				wishlist: ["jinzhou"],
+				storyLevel: 1,
+			})
+		)
+	);
+	await page.reload();
+	await page.locator("[data-territory='new-federation']").click();
+	await page.getByRole("searchbox").click();
+	await page.getByRole("searchbox").fill("Buffalo Rock");
+	await page.locator(".search-result").first().click();
+	await expect(page.locator("#detailPanel")).toHaveClass(/open/);
+	await expect(page.locator("#detailContent h2")).toHaveText("Buffalo Rock");
+	await page.getByRole("button", { name: "Visited" }).click();
+	await page.reload();
+	await expect(page.locator("#progressCount")).toHaveText("2 / 96");
+	await expect(page.locator("#wishlistCount")).toHaveText("1");
+	await expect(page.locator("[data-id='buffalo-rock'] .visited")).toHaveCount(1);
+	await expect(page.locator("[data-id='xuanyuan-domain'] .visited")).toHaveCount(1);
+	await expect(page.locator("[data-id='jinzhou'] .wishlist")).toHaveCount(1);
+});
+
 test("release chips combine and keep at least one era selected", async ({ page }) => {
+	await page.getByRole("button", { name: "4.x New Federation" }).click();
 	await page.getByRole("button", { name: "2.x Rinascita" }).click();
 	await page.getByRole("button", { name: "3.x Roya" }).click();
 	await expect(page.locator(".map-node[data-id='jinzhou']")).toBeVisible();
@@ -430,6 +572,7 @@ test("explorer nodes do not overlap and hierarchy and route references are sound
 		const issues = [];
 		const ids = new Set(LOCATIONS.map((location) => location.id));
 		if (ids.size !== LOCATIONS.length) issues.push("duplicate ids");
+		if (SOURCE_BY_ID.size !== SOURCES.length) issues.push("duplicate source ids");
 		for (const location of LOCATIONS) {
 			if (getAncestors(location)[0].id !== "solaris3") issues.push("orphan/cycle: " + location.id);
 			if (location.parentId && !ids.has(location.parentId))
@@ -443,6 +586,18 @@ test("explorer nodes do not overlap and hierarchy and route references are sound
 				issues.push("unsourced route: " + route.from + " -> " + route.to);
 		}
 		const nodes = LOCATIONS.filter((location) => location.render === "node");
+		for (const node of nodes) {
+			const frame = CLUSTERS.find((cluster) => cluster.id === node.territory);
+			const { w, h } = nodeDimensions(node);
+			if (
+				!frame ||
+				node.x - w / 2 < frame.x ||
+				node.x + w / 2 > frame.x + frame.w ||
+				node.y - h / 2 < frame.y ||
+				node.y + h / 2 > frame.y + frame.h
+			)
+				issues.push("outside territory: " + node.id);
+		}
 		nodes.forEach((a, i) =>
 			nodes.slice(i + 1).forEach((b) => {
 				const da = nodeDimensions(a),

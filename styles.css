@@ -7,7 +7,7 @@
    tokens onto app-level roles and draws the interface.
 
    Two token groups are re-used deliberately:
-     - elemental colours identify the four territories (see "Territory keys")
+     - elemental and rarity colours identify the five territories (see "Territory keys")
      - rarity gold identifies the selected/primary state
    ========================================================================== */
 
@@ -16,12 +16,13 @@
 
 	/* ---- Territory keys -------------------------------------------------
      Territories are schematic groupings, not elements. The elemental token
-     palette is borrowed purely as a set of four distinguishable, on-brand
+     palette is borrowed purely as a set of distinguishable, on-brand
      hues; the hue choice echoes each territory's climate.                */
 	--territory-huanglong: var(--wuwa-element-aero);
 	--territory-black-shores: var(--wuwa-element-electro);
 	--territory-rinascita: var(--wuwa-element-fusion);
 	--territory-roya: var(--wuwa-rarity-3);
+	--territory-new-federation: var(--wuwa-element-spectro);
 	--territory-somnoire: var(--wuwa-element-havoc);
 	--territory-default: var(--wuwa-text-secondary);
 
@@ -120,6 +121,9 @@ a:focus-visible,
 }
 [data-territory-key="roya"] {
 	--territory-color: var(--territory-roya);
+}
+[data-territory-key="new-federation"] {
+	--territory-color: var(--territory-new-federation);
 }
 [data-territory-key="somnoire"] {
 	--territory-color: var(--territory-somnoire);
@@ -698,7 +702,7 @@ a:focus-visible,
 
 .era-chip {
 	min-height: 34px;
-	padding: 0 var(--wuwa-space-2);
+	padding: 0 var(--wuwa-space-1);
 	font-family: var(--font-mono);
 	font-size: 10.5px;
 	font-weight: 500;

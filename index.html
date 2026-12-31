@@ -45,7 +45,7 @@
 						<h1>Solaris-3 Atlas</h1>
 					</div>
 				</div>
-				<div class="scope-pill">GEO_SNAPSHOT · V3.6</div>
+				<div class="scope-pill">GEO_SNAPSHOT · V4.0</div>
 				<div class="top-actions">
 					<button
 						class="top-button"
@@ -161,6 +161,15 @@
 						<button
 							class="territory-chip"
 							type="button"
+							data-territory="new-federation"
+							data-territory-key="new-federation"
+							aria-pressed="false"
+						>
+							New Federation
+						</button>
+						<button
+							class="territory-chip"
+							type="button"
 							data-territory="somnoire"
 							data-territory-key="somnoire"
 							aria-pressed="false"
@@ -217,6 +226,15 @@
 							title="Roya Frostlands and Lahai-Roi, Mengzhou Province, and new Somnoire spaces"
 						>
 							3.x Roya
+						</button>
+						<button
+							class="era-chip"
+							type="button"
+							data-era="4x"
+							aria-pressed="true"
+							title="New Federation and the seven regions of Sierra Buffalo"
+						>
+							4.x New Federation
 						</button>
 					</div>
 				</section>
@@ -280,9 +298,9 @@
 						</filter>
 					</defs>
 					<g id="viewport">
-						<rect x="18" y="18" width="1664" height="1064" fill="url(#microGrid)"></rect>
-						<rect x="18" y="18" width="1664" height="1064" fill="url(#macroGrid)"></rect>
-						<rect class="world-frame" x="18" y="18" width="1664" height="1064"></rect>
+						<rect x="18" y="18" fill="url(#microGrid)"></rect>
+						<rect x="18" y="18" fill="url(#macroGrid)"></rect>
+						<rect class="world-frame" x="18" y="18"></rect>
 						<g id="clusterLayer"></g>
 						<g id="routeLayer"></g>
 						<g id="nodeLayer"></g>
@@ -349,9 +367,9 @@
 				</p>
 				<h3>Not every place is physical ground</h3>
 				<p>
-					The Somnoire frame stands apart from the four territories on purpose: it is a dream realm
-					entered through doors, not a part of Solaris-3 you can walk to. Data spaces such as the
-					Xuanyuan Domain stay with the place whose systems hold them.
+					The Somnoire is a dream realm entered through doors. Its frame groups Night City and the
+					Train of Souls separately from the five physical territories. The Xuanyuan Domain and the
+					Simulacrum Nexus stay with Xuanfang Hold, which houses both spaces.
 				</p>
 				<div class="legend">
 					<div class="legend-item"><span class="legend-symbol"></span>Land / direct continuity</div>
@@ -373,8 +391,8 @@
 					<li>Drag the map to pan; use the wheel or +/− buttons to zoom.</li>
 					<li>Search also recognizes aliases and the selected character associations.</li>
 					<li>
-						Map release chips combine: all three start on, so switch off “1.x Huanglong” to isolate
-						everything added from Version 2.0 onward.
+						All four release filters start on. Switch off “1.x Huanglong” to see everything added
+						from Version 2.0 onward. Leave only “4.x New Federation” on to explore Sierra Buffalo.
 					</li>
 					<li>Visited and want-to-explore marks stay in this browser only.</li>
 				</ul>
